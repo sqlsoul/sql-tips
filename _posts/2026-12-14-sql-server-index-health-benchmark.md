@@ -9,7 +9,7 @@ tags:
   - sql
 ---
 
-In 12 A/B tests on SQL Server 2025, a missing index made a selective query 456 times slower, ten unused indexes cut INSERT throughput by 94%, and an index at 0% fragmentation and 50% page density made a full scan 37% slower. These numbers come from the [SQL Server Index Health Benchmark Report 2027](https://www.devart.com/white-papers-landing/sql-server-index-health-benchmark-report-2027.pdf) by Devart dbForge. The report publishes the scripts so you can rerun the cases on your own PC.
+In 12 A/B tests on SQL Server 2025, a missing index made a selective query 456 times slower, ten unused indexes cut INSERT throughput by 94%, and an index at 0% fragmentation and 50% page density made a full scan 37% slower. These numbers come from the <a href="https://www.devart.com/white-papers-landing/sql-server-index-health-benchmark-report-2027.pdf" target="_blank" rel="noopener">SQL Server Index Health Benchmark Report 2027</a> by Devart dbForge. The report publishes the scripts so you can rerun the cases on your own PC.
 
 ## Key takeaways
 
@@ -21,13 +21,13 @@ In 12 A/B tests on SQL Server 2025, a missing index made a selective query 456 t
 
 ## How the benchmark was run
 
-Each of the 12 cases is an A/B test: the same query or operation runs against two states of the same database, with indexing as the controlled difference. The report ran them on SQL Server 2025 Developer Edition with deterministic data in tables of 2 to 6 million rows, at least five runs per variant, and separate cold-cache and warm-cache results. Its stated limits are lab data, single-session workloads, and one hardware configuration. The full benchmark has 24 cases, twice as many as the report, and you can get the [SQL Server index benchmark scripts](https://github.com/devart-dbforge/dbforge-performance-cookbook/tree/main/benchmarks/indexing) and results for all of them on GitHub.
+Each of the 12 cases is an A/B test: the same query or operation runs against two states of the same database, with indexing as the controlled difference. The report ran them on SQL Server 2025 Developer Edition with deterministic data in tables of 2 to 6 million rows, at least five runs per variant, and separate cold-cache and warm-cache results. Its stated limits are lab data, single-session workloads, and one hardware configuration. The full benchmark has 24 cases, twice as many as the report, and you can get the <a href="https://github.com/devart-dbforge/dbforge-performance-cookbook/tree/main/benchmarks/indexing" target="_blank" rel="noopener">SQL Server index benchmark scripts</a> and results for all of them on GitHub.
 
 ## Missing indexes: the most expensive problem
 
 In the report's first case, an equality search that returned 100 of 2 million rows took 235 ms with a clustered index scan and 0.52 ms with an index seek, which is 456 times faster. In the second case, a TOP 100 query sorted by a column without an index read all 5 million rows and spent about 790 ms of CPU sorting rows it then discarded. With an index on the sort column, it ran 710 times faster.
 
-For a step-by-step guide, see how to [find and fix missing indexes in SQL Server](https://www.devart.com/dbforge/sql/studio/find-missing-indexes-sql-server.html). Check every suggestion against your actual workload first, because adding indexes indiscriminately increases storage and slows down data modification.
+For a step-by-step guide, see how to <a href="https://www.devart.com/dbforge/sql/studio/find-missing-indexes-sql-server.html" target="_blank" rel="noopener">find and fix missing indexes in SQL Server</a>. Check every suggestion against your actual workload first, because adding indexes indiscriminately increases storage and slows down data modification.
 
 ## Unused and duplicate indexes slow down writes
 
@@ -39,7 +39,7 @@ Zero reads in usage statistics are a signal to investigate. Before you drop a du
 
 At 99.3% fragmentation, a cold-cache range scan in the benchmark was 3.1 times slower than after a rebuild. An index at 0% fragmentation and 50% page density needed almost twice as many logical reads for the same range scan, so the report advises adding `avg_page_space_used_in_percent` to your monitoring.
 
-To analyze [SQL Server index fragmentation](https://www.devart.com/dbforge/sql/studio/index-manager.html) and rebuild or reorganize indexes in a GUI, you can use Index Manager in dbForge Studio for SQL Server.
+To analyze <a href="https://www.devart.com/dbforge/sql/studio/index-manager.html" target="_blank" rel="noopener">SQL Server index fragmentation</a> and rebuild or reorganize indexes in a GUI, you can use Index Manager in dbForge Studio for SQL Server.
 
 ## Rebuild, reorganize, or update statistics
 
@@ -57,16 +57,16 @@ In the report's index design cases, two INCLUDE columns removed 4,553 key lookup
 
 The last chapter of the report helps you compare index tuning tools for SQL Server performance: six tools, from built-in SQL Server tools to dbForge Studio for SQL Server, on 9 tasks. Each answer is checked against official documentation, with no ratings. The tasks run from finding missing and unused indexes and checking fragmentation to scheduling maintenance, analyzing execution plans, and creating indexes in a GUI.
 
-To see the A and B plans of each case side by side, you can run the scripts in dbForge Studio for SQL Server and compare them in [Query Profiler](https://www.devart.com/dbforge/sql/studio/sql-query-profiler.html).
+To see the A and B plans of each case side by side, you can run the scripts in dbForge Studio for SQL Server and compare them in <a href="https://www.devart.com/dbforge/sql/studio/sql-query-profiler.html" target="_blank" rel="noopener">Query Profiler</a>.
 
 ## Next steps
 
 1. Add the missing indexes for your frequent selective and top-N queries.
 2. Refresh statistics after loads that add new values.
 3. Add page density to your fragmentation checks and move from rebuild-all to thresholds.
-4. Rerun the cases from the [SQL Server index maintenance benchmark](https://www.devart.com/white-papers-landing/sql-server-index-health-benchmark-report-2027.pdf) on your own hardware, because results depend on hardware and configuration.
+4. Rerun the cases from the <a href="https://www.devart.com/white-papers-landing/sql-server-index-health-benchmark-report-2027.pdf" target="_blank" rel="noopener">SQL Server index maintenance benchmark</a> on your own hardware, because results depend on hardware and configuration.
 
-To rerun the cases, compare plans, and fix fragmentation in one place, try [dbForge Studio for SQL Server](https://www.devart.com/dbforge/sql/studio/).
+To rerun the cases, compare plans, and fix fragmentation in one place, try <a href="https://www.devart.com/dbforge/sql/studio/" target="_blank" rel="noopener">dbForge Studio for SQL Server</a>.
 
 ## FAQ
 
@@ -88,7 +88,7 @@ No. In the benchmark, two INCLUDE columns cut reads 765-fold and made updates of
 
 ### How can I rerun the SQL Server index benchmark on my own server?
 
-Get the scripts for all 24 cases from the [SQL Server index health benchmark on GitHub](https://github.com/devart-dbforge/dbforge-performance-cookbook/tree/main/benchmarks/indexing): for each case, run `restore-baseline.sql` and then the case script. The folder also holds the A/B results, so you can compare your numbers with the ones in the benchmark.
+Get the scripts for all 24 cases from the <a href="https://github.com/devart-dbforge/dbforge-performance-cookbook/tree/main/benchmarks/indexing" target="_blank" rel="noopener">SQL Server index health benchmark on GitHub</a>: for each case, run `restore-baseline.sql` and then the case script. The folder also holds the A/B results, so you can compare your numbers with the ones in the benchmark.
 
 <script type="application/ld+json">
 {
