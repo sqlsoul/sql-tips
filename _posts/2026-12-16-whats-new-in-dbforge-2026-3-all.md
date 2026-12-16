@@ -72,3 +72,36 @@ No. It works through the connections configured in dbForge Studio, and the clien
 ### Do I need a subscription for AI-powered code completion?
 
 Yes. It works in the Enterprise and Professional editions of dbForge Studios with an active dbForge AI Assistant subscription, and Quick AI Plan Hint has the same requirement.
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does dbForge Studio for SQL Server support SQL Server 2025?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Version 2026.3 also handles its new functions, such as REGEXP_LIKE and JSON_OBJECTAGG, and the string concatenation operator in editing, validation, and formatting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the dbForge MCP Server pass database passwords to the AI client?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It works through the connections configured in dbForge Studio, and the client only gets the path to the MCP Server executable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a subscription for AI-powered code completion?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It works in the Enterprise and Professional editions of dbForge Studios with an active dbForge AI Assistant subscription, and Quick AI Plan Hint has the same requirement."
+      }
+    }
+  ]
+}
+</script>
