@@ -9,6 +9,8 @@ tags:
 - PostgreSQL Health Check
 ---
 
+# A PostgreSQL Health Check in Twelve Queries
+
 Tested SQL, what each result tells you, and a suggested order of investigation. All queries are bundled into one runnable script, [healthcheck.sql](https://github.com/sqlsoul/sql-tips/blob/main/assets/healthcheck.sql).
 
 ## Scope and prerequisites
